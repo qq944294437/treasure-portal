@@ -1,0 +1,21 @@
+{
+  "name": "Treasure Universe Unified Static Portal",
+  "builtAt": "2026-12-19T06:44:46.203Z",
+  "routes": [
+    "/",
+    "/books/",
+    "/music/",
+    "/nav/",
+    "/software/",
+    "/games/",
+    "/courses/"
+  ],
+  "subSites": [
+    "books",
+    "music",
+    "nav",
+    "software",
+    "games",
+    "courses"
+  ]
+}

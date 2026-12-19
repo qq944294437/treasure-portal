@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Redirecting — Treasure Universe</title>
+    <script>
+      (function () {
+        var slugs = ["books","music","nav","software","games","courses"];
+        var disabled = ['originals'];
+        var pathname = window.location.pathname || '/';
+        for (var d = 0; d < disabled.length; d++) {
+          var h = disabled[d];
+          var hm = '/' + h + '/';
+          var hi = pathname.indexOf(hm);
+          if (hi !== -1) {
+            window.location.replace(pathname.slice(0, hi + 1));
+            return;
+          }
+          if (pathname.slice(-('/' + h).length) === '/' + h) {
+            window.location.replace(pathname.slice(0, pathname.length - h.length) || '/');
+            return;
+          }
+        }
+        for (var i = 0; i < slugs.length; i++) {
+          var slug = slugs[i];
+          var marker = '/' + slug + '/';
+          var idx = pathname.indexOf(marker);
+          if (idx !== -1) {
+            window.location.replace(pathname.slice(0, idx + marker.length) + window.location.search + window.location.hash);
+            return;
+          }
+          if (pathname.slice(-('/' + slug).length) === '/' + slug) {
+            window.location.replace(pathname + '/' + window.location.search + window.location.hash);
+            return;
+          }
+        }
+        var segments = pathname.split('/').filter(Boolean);
+        var fallback = segments.length > 0 ? '/' + segments[0] + '/' : '/';
+        window.location.replace(fallback);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
